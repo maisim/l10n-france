@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template
+        id="report_invoice_document_inherit"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath
+            expr="//div[@name='address_not_same_as_shipping']//address"
+            position="after"
+        >
+            <div t-if="o.partner_id.commercial_partner_id.siret" name="partner_siret">
+                SIRET: <t t-esc="o.partner_id.commercial_partner_id.siret" />
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='address_same_as_shipping']//address" position="after">
+            <div t-if="o.partner_id.commercial_partner_id.siret" name="partner_siret">
+                SIRET: <t t-esc="o.partner_id.commercial_partner_id.siret" />
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='no_shipping']//address" position="after">
+            <div t-if="o.partner_id.commercial_partner_id.siret" name="partner_siret">
+                SIRET: <t t-esc="o.partner_id.commercial_partner_id.siret" />
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
